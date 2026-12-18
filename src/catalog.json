@@ -8,13 +8,21 @@
     "location": "Vancouver, British Columbia",
     "currency": "CAD",
     "show_past": false,
-    "base_url": "https://heleajewelry.com"
+    "base_url": "https://heleajewelry.com",
+    "season": "Winter 2026"
   },
   "collections": [
     {
+      "slug": "cedar-charm",
+      "name": "Cedar Charm",
+      "season": "Winter 2026",
+      "cover": "lucky-clover-bracelet",
+      "story": "Delicate bracelets inspired by Vancouver’s lush cedar forests. Thoughtfully designed to bring a touch of nature, charm, and effortless elegance to your everyday style."
+    },
+    {
       "slug": "west-coast-aura",
       "name": "West Coast Aura",
-      "season": "Fall 2026",
+      "season": "Winter 2026",
       "cover": "turquoise-aura-necklace",
       "story": "Inspired by the colors of the wild. There is something magical about the forests of the West Coast. The deep greens of the evergreens, the golden glow of sunlight through the trees, the earthy tones of the mountains and the soft blues of the Pacific. A palette painted by nature, where every shade tells a story.",
       "story2": "West Coast Aura captures the feeling of being surrounded by nature, finding beauty in its colors, textures and ever-changing light. From forest greens to sun-kissed golds, each piece reflects a little piece of the landscape we call home. A collection inspired by nature, designed to be part of your everyday."
@@ -22,23 +30,24 @@
     {
       "slug": "pacific-pearl",
       "name": "Pacific Pearl",
-      "season": "Fall 2026",
-      "cover": "gold-whale-tail-necklace",
+      "season": "Winter 2026",
+      "cover": "silver-gold-whale-necklace",
       "story": "Born in Vancouver, worn everywhere. Where the Pacific meets the mountains. Delicate pearls, soft gold and silver tones, for the woman who moves between worlds with ease."
+    },
+    {
+      "slug": "cypress",
+      "name": "Cypress",
+      "season": "Winter 2026",
+      "cover": "rainbow-necklace",
+      "story": "High above the city, Cypress catches the first light of the day. This collection was made for the days you want to shine a little brighter."
     },
     {
       "slug": "golden-ears",
       "name": "Golden Ears",
       "season": "Fall 2026",
       "cover": "gold-emerald-squares",
-      "story": "Inspired by the golden light that filters through the ancient forests of British Columbia's Golden Ears mountains. Quiet trails, cedar scent, and the stillness between the trees: pieces designed to feel grounding, luminous, and endlessly connected to nature."
-    },
-    {
-      "slug": "cypress",
-      "name": "Cypress",
-      "season": "Fall 2026",
-      "cover": "rainbow-necklace",
-      "story": "High above the city, Cypress catches the first light of the day. This collection was made for the days you want to shine a little brighter."
+      "story": "Inspired by the golden light that filters through the ancient forests of British Columbia's Golden Ears mountains. Quiet trails, cedar scent, and the stillness between the trees: pieces designed to feel grounding, luminous, and endlessly connected to nature.",
+      "hidden": true
     },
     {
       "slug": "lynn-mist",
@@ -66,6 +75,38 @@
     }
   ],
   "products": [
+    {
+      "slug": "lucky-clover-bracelet",
+      "name": "Lucky Clover Bracelet",
+      "collection": "cedar-charm",
+      "type": "Bracelets",
+      "price": 30,
+      "material": "Gold-plated stainless steel"
+    },
+    {
+      "slug": "button-charm-bracelet",
+      "name": "Button Charm Bracelet",
+      "collection": "cedar-charm",
+      "type": "Bracelets",
+      "price": 30,
+      "material": "Gold-plated stainless steel"
+    },
+    {
+      "slug": "golden-shimmer-bracelet",
+      "name": "Golden Shimmer Bracelet",
+      "collection": "cedar-charm",
+      "type": "Bracelets",
+      "price": 30,
+      "material": "Gold-plated stainless steel"
+    },
+    {
+      "slug": "golden-layers-bracelet",
+      "name": "Golden Layers Bracelet",
+      "collection": "cedar-charm",
+      "type": "Bracelets",
+      "price": 30,
+      "material": "Gold-plated stainless steel"
+    },
     {
       "slug": "turquoise-aura-necklace",
       "name": "Turquoise Aura Necklace",
@@ -127,7 +168,7 @@
       "name": "Garden Petal Ring",
       "collection": "west-coast-aura",
       "type": "Rings",
-      "price": 25,
+      "price": 30,
       "material": "Gold-plated stainless steel"
     },
     {
@@ -135,7 +176,7 @@
       "name": "Silver Gold Plated Whale Necklace",
       "collection": "pacific-pearl",
       "type": "Necklaces",
-      "price": 30,
+      "price": 35,
       "material": "Stainless steel"
     },
     {
@@ -143,61 +184,29 @@
       "name": "Silver Gold Plated Whale Ring",
       "collection": "pacific-pearl",
       "type": "Rings",
-      "price": 25,
-      "material": "Stainless steel"
-    },
-    {
-      "slug": "gold-whale-tail-necklace",
-      "name": "Gold Whale Tail Necklace",
-      "collection": "pacific-pearl",
-      "type": "Necklaces",
-      "price": 35,
-      "material": "Gold-plated stainless steel"
-    },
-    {
-      "slug": "gold-whale-tail-ring",
-      "name": "Gold Plated Whale Tail Ring",
-      "collection": "pacific-pearl",
-      "type": "Rings",
-      "price": 25,
-      "material": "Gold-plated stainless steel"
-    },
-    {
-      "slug": "lucky-charm-necklace",
-      "name": "Lucky Charm Necklace",
-      "collection": "golden-ears",
-      "type": "Necklaces",
-      "price": 35,
-      "material": "Gold-plated stainless steel"
-    },
-    {
-      "slug": "silver-zirconia-hoops",
-      "name": "Silver Hoops Zirconias",
-      "collection": "golden-ears",
-      "type": "Earrings",
       "price": 30,
       "material": "Stainless steel"
     },
     {
-      "slug": "gold-emerald-squares",
-      "name": "Gold Emerald Squares",
-      "collection": "golden-ears",
-      "type": "Earrings",
-      "price": 30,
-      "material": "Gold-plated stainless steel"
-    },
-    {
-      "slug": "orange-crystal-flower",
-      "name": "Orange Crystal Flower",
-      "collection": "golden-ears",
+      "slug": "single-pearl-necklace",
+      "name": "Single Pearl Necklace",
+      "collection": "pacific-pearl",
       "type": "Necklaces",
       "price": 35,
+      "material": "Stainless steel"
+    },
+    {
+      "slug": "single-pearl-earrings",
+      "name": "Single Pearl Earrings",
+      "collection": "pacific-pearl",
+      "type": "Earrings",
+      "price": 30,
       "material": "Gold-plated stainless steel"
     },
     {
       "slug": "silver-pearls",
       "name": "Silver Pearls",
-      "collection": "golden-ears",
+      "collection": "pacific-pearl",
       "type": "Earrings",
       "price": 30,
       "material": "Stainless steel"
@@ -205,26 +214,26 @@
     {
       "slug": "gold-butterfly-zirconia",
       "name": "Gold Plated Butterfly Zirconia",
-      "collection": "golden-ears",
+      "collection": "pacific-pearl",
       "type": "Rings",
-      "price": 25,
+      "price": 30,
       "material": "Gold-plated stainless steel"
     },
     {
-      "slug": "green-crystal-drop-earrings",
-      "name": "Green Crystal Drop Earrings",
-      "collection": "golden-ears",
+      "slug": "rainbow-earrings",
+      "name": "Rainbow Earrings",
+      "collection": "pacific-pearl",
       "type": "Earrings",
-      "price": 25,
+      "price": 30,
       "material": "Gold-plated stainless steel"
     },
     {
-      "slug": "gold-open-heart-necklace",
-      "name": "Gold Open Heart Necklace",
-      "collection": "golden-ears",
+      "slug": "mexican-forever-necklace",
+      "name": "Mexican Forever Necklace",
+      "collection": "pacific-pearl",
       "type": "Necklaces",
       "price": 35,
-      "material": "Gold-plated stainless steel"
+      "variants": "silver or gold"
     },
     {
       "slug": "crystal-zirconia-drop-hoops",
@@ -247,8 +256,111 @@
       "name": "Laurel Ring",
       "collection": "cypress",
       "type": "Rings",
-      "price": 25,
+      "price": 30,
       "material": "Gold-plated stainless steel"
+    },
+    {
+      "slug": "white-pearls",
+      "name": "White Pearls",
+      "collection": "cypress",
+      "type": "Earrings",
+      "price": 30,
+      "material": "Gold-plated stainless steel"
+    },
+    {
+      "slug": "daisies",
+      "name": "Daisies",
+      "collection": "cypress",
+      "type": "Earrings",
+      "price": 30,
+      "material": "Gold-plated stainless steel"
+    },
+    {
+      "slug": "classic-gold-hoops",
+      "name": "Classic Gold Hoops",
+      "collection": "cypress",
+      "type": "Earrings",
+      "price": 35,
+      "material": "Gold-plated stainless steel"
+    },
+    {
+      "slug": "green-flower-zirconia-ring",
+      "name": "Green Flower Zirconia Ring",
+      "collection": "cypress",
+      "type": "Rings",
+      "price": 30,
+      "material": "Gold-plated stainless steel"
+    },
+    {
+      "slug": "gold-open-heart-necklace",
+      "name": "Open Heart Necklace",
+      "collection": "cypress",
+      "type": "Necklaces",
+      "price": 35,
+      "material": "Gold-plated stainless steel"
+    },
+    {
+      "slug": "gold-whale-tail-necklace",
+      "name": "Gold Whale Tail Necklace",
+      "collection": "pacific-pearl",
+      "type": "Necklaces",
+      "price": 35,
+      "material": "Gold-plated stainless steel",
+      "hidden": true
+    },
+    {
+      "slug": "gold-whale-tail-ring",
+      "name": "Gold Plated Whale Tail Ring",
+      "collection": "pacific-pearl",
+      "type": "Rings",
+      "price": 25,
+      "material": "Gold-plated stainless steel",
+      "hidden": true
+    },
+    {
+      "slug": "lucky-charm-necklace",
+      "name": "Lucky Charm Necklace",
+      "collection": "golden-ears",
+      "type": "Necklaces",
+      "price": 35,
+      "material": "Gold-plated stainless steel",
+      "hidden": true
+    },
+    {
+      "slug": "silver-zirconia-hoops",
+      "name": "Silver Hoops Zirconias",
+      "collection": "golden-ears",
+      "type": "Earrings",
+      "price": 30,
+      "material": "Stainless steel",
+      "hidden": true
+    },
+    {
+      "slug": "gold-emerald-squares",
+      "name": "Gold Emerald Squares",
+      "collection": "golden-ears",
+      "type": "Earrings",
+      "price": 30,
+      "material": "Gold-plated stainless steel",
+      "hidden": true
+    },
+    {
+      "slug": "orange-crystal-flower",
+      "name": "Orange Crystal Flower",
+      "collection": "golden-ears",
+      "type": "Necklaces",
+      "price": 35,
+      "material": "Gold-plated stainless steel",
+      "hidden": true
+    },
+    {
+      "slug": "green-crystal-drop-earrings",
+      "name": "Green Crystal Drop Earrings",
+      "collection": "golden-ears",
+      "type": "Earrings",
+      "price": 25,
+      "material": "Gold-plated stainless steel",
+      "hidden": true
     },
     {
       "slug": "multiflower-hoops",
@@ -256,7 +368,8 @@
       "collection": "cypress",
       "type": "Earrings",
       "price": 30,
-      "material": "Gold-plated stainless steel"
+      "material": "Gold-plated stainless steel",
+      "hidden": true
     },
     {
       "slug": "gold-flower-pearl-earrings",

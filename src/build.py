@@ -23,8 +23,10 @@ ARTIFACT = "--artifact" in sys.argv
 
 data = json.loads((SRC / "catalog.json").read_text())
 BRAND = data["brand"]
-COLLS = {c["slug"]: c for c in data["collections"]}
-PRODUCTS = data["products"]
+# "hidden": true on a collection or product keeps it in catalog.json but off the site (restore by removing it)
+COLLS = {c["slug"]: c for c in data["collections"] if not c.get("hidden")}
+PRODUCTS = [p for p in data["products"] if not p.get("hidden") and p["collection"] in COLLS]
+SEASON = BRAND.get("season", "")
 BASE_URL = BRAND.get("base_url", "").rstrip("/")
 CSS = (SRC / "styles.css").read_text()
 
@@ -38,6 +40,10 @@ PAST = [c for c in COLLS.values() if c.get("archived")]
 LIVE_PRODUCTS = [p for p in PRODUCTS if not COLLS[p["collection"]].get("archived")]
 FIRST = LIVE[0]["slug"] + ".html"
 PAST_NAME = "Summer Collection"
+NUM_WORDS = {2: "Two", 3: "Three", 4: "Four", 5: "Five", 6: "Six"}
+MIN_PRICE = min(p["price"] for p in LIVE_PRODUCTS)
+TYPES = sorted({p["type"].lower() for p in LIVE_PRODUCTS})
+TYPES_TEXT = ", ".join(TYPES[:-1]) + " and " + TYPES[-1]
 
 
 def archived(p):
@@ -154,8 +160,8 @@ def build_home():
 <h3 class="caps">{E(c['name'])}</h3><p>{E(c['story'].split('.')[0])}.</p></a>"""
         for c in LIVE
     )
-    featured = ["turquoise-aura-necklace", "pearl-sparkle-earrings", "gold-whale-tail-necklace", "silver-gold-whale-ring",
-                "gold-emerald-squares", "orange-crystal-flower", "rainbow-necklace", "multiflower-hoops"]
+    featured = ["lucky-clover-bracelet", "golden-layers-bracelet", "turquoise-aura-necklace", "pearl-sparkle-earrings",
+                "silver-gold-whale-necklace", "single-pearl-earrings", "crystal-zirconia-drop-hoops", "daisies"]
     grid = "".join(card(next(p for p in PRODUCTS if p["slug"] == s)) for s in featured)
     body = f"""
 <section class="hero"><div class="hero-grid">
@@ -170,7 +176,7 @@ def build_home():
 </div></section>
 
 <section class="section"><div class="wrap">
-<div class="section-head center"><p class="eyebrow">Fall 2026</p><h2>The Collections</h2><p>Four collections inspired by the places we love in British Columbia.</p></div>
+<div class="section-head center"><p class="eyebrow">{SEASON}</p><h2>The Collections</h2><p>{NUM_WORDS.get(len(LIVE), len(LIVE))} collections inspired by the places we love in British Columbia.</p></div>
 <div class="tiles">{tiles}</div>
 </div></section>
 
@@ -205,7 +211,7 @@ def build_home():
 </div></section>
 """
     write("index.html", doc("index.html", "HELÉA",
-        "HELÉA is everyday jewelry from Vancouver, BC. Explore the Fall 2026 collections and order directly on WhatsApp.",
+        f"HELÉA is everyday jewelry from Vancouver, BC. Explore the {SEASON} collections and order directly on WhatsApp.",
         body, extra_head=org_schema()))
 
 
@@ -235,9 +241,9 @@ def build_shop():
 <div class="grid">{''.join(card(p) for p in items)}</div></div>"""
     if SHOW_PAST:
         blocks += f'<p style="margin-top:56px"><a class="btn btn-ghost" style="width:auto" href="summer-collection.html">See our past {PAST_NAME}</a></p>'
-    body = f"""<section class="intro"><div class="wrap"><p class="eyebrow">The Collections · Fall 2026</p><h1>Shop all pieces</h1><p>Prices in Canadian dollars. Every piece is ordered directly with us on WhatsApp or Instagram.</p></div></section>
+    body = f"""<section class="intro"><div class="wrap"><p class="eyebrow">The Collections · {SEASON}</p><h1>Shop all pieces</h1><p>Prices in Canadian dollars. Every piece is ordered directly with us on WhatsApp or Instagram.</p></div></section>
 <section class="section"><div class="wrap"><nav class="filters" aria-label="Collections">{filters}</nav>{blocks}</div></section>"""
-    write("shop.html", doc("shop.html", "Shop all", "All HELÉA pieces from the Fall 2026 collections: necklaces, earrings and rings from CA$25.", body, active="shop.html"))
+    write("shop.html", doc("shop.html", "Shop all", f"All HELÉA pieces from the {SEASON} collections: {TYPES_TEXT} from CA${MIN_PRICE}.", body, active="shop.html"))
 
     for c in COLLS.values():
         items = [p for p in PRODUCTS if p["collection"] == c["slug"]]
@@ -248,7 +254,7 @@ def build_shop():
             f'<a href="{o["slug"]}.html"{" aria-current=\"true\"" if o["slug"] == c["slug"] else ""}>{E(o["name"])}</a>' for o in group)
         eyebrow = f"Past collection · {E(c['season'])} · No longer available" if old else f"{E(c['season'])} collection · {len(items)} pieces"
         extra = f"<p>{E(c['story2'])}</p>" if c.get("story2") else ""
-        back = f'<p style="margin-top:48px"><a class="btn btn-ghost" style="width:auto" href="shop.html">Shop the Fall 2026 collections</a></p>' if old else ""
+        back = f'<p style="margin-top:48px"><a class="btn btn-ghost" style="width:auto" href="shop.html">Shop the {SEASON} collections</a></p>' if old else ""
         body = f"""<section class="intro"><div class="wrap"><p class="eyebrow">{eyebrow}</p><h1 class="caps" style="letter-spacing:.18em">{E(c['name'])}</h1><hr class="rule"><p>{E(c['story'])}</p>{extra}</div></section>
 <section class="section"><div class="wrap"><nav class="filters" aria-label="Collections">{filters}</nav><div class="grid">{''.join(card(p) for p in items)}</div>{back}</div></section>"""
         write(f"{c['slug']}.html", doc(f"{c['slug']}.html", f"{c['name']} Collection", c["story"], body, active="" if old else FIRST, og_image=f"assets/img/{COVERS[c['slug']]}.jpg"))
@@ -260,7 +266,7 @@ def build_shop():
         items = [p for p in PRODUCTS if p["collection"] == c["slug"]]
         blocks += f"""<div class="coll-block"><div class="section-head"><h2>{E(c['name'])}</h2><p>{E(c['story'])}</p></div>
 <div class="grid">{''.join(card(p) for p in items)}</div></div>"""
-    body = f"""<section class="intro"><div class="wrap"><p class="eyebrow">Past collection · No longer available</p><h1>{PAST_NAME}</h1><hr class="rule"><p>The pieces that started HELÉA. These are no longer available, but you can find our current pieces in the Fall 2026 collections.</p><p><a class="btn btn-cream" href="shop.html">Shop Fall 2026</a></p></div></section>
+    body = f"""<section class="intro"><div class="wrap"><p class="eyebrow">Past collection · No longer available</p><h1>{PAST_NAME}</h1><hr class="rule"><p>The pieces that started HELÉA. These are no longer available, but you can find our current pieces in the {SEASON} collections.</p><p><a class="btn btn-cream" href="shop.html">Shop {SEASON}</a></p></div></section>
 <section class="section"><div class="wrap">{blocks}</div></section>"""
     write("summer-collection.html", doc("summer-collection.html", PAST_NAME, "HELÉA's past Summer Collection: Lynn Mist, Cypress and Burrard. These pieces are no longer available.", body))
 
@@ -296,7 +302,7 @@ def build_products():
         old = archived(p)
         if old:
             actions = f"""<p class="variant">This piece is from our past {PAST_NAME} and is no longer available.</p>
-<div class="actions"><a class="btn btn-ghost" href="shop.html">Shop the Fall 2026 collections</a></div>"""
+<div class="actions"><a class="btn btn-ghost" href="shop.html">Shop the {SEASON} collections</a></div>"""
             price_html = ""
             bar = ""
             crumb_root = f'<a href="summer-collection.html">{PAST_NAME}</a>'
@@ -364,7 +370,7 @@ def build_story():
 <div class="split-copy prose">
 <p class="eyebrow">Everyday wear</p>
 <h2>From a morning hike in Lynn Canyon to a candlelit dinner downtown</h2>
-<p>Every collection is named after a place we love in British Columbia: the forests of the West Coast, the Pacific, the Golden Ears mountains and the first light on Cypress.</p>
+<p>Every collection is named after a place we love in British Columbia: the cedar forests, the colors of the West Coast, the Pacific and the first light on Cypress.</p>
 <p><a class="btn btn-ghost" style="width:auto" href="shop.html">Explore the collections</a></p>
 </div>
 <div class="split-img"><img src="assets/img/lifestyle-water.jpg" alt="Hands wearing HELÉA rings at the water's edge" loading="lazy"></div>
