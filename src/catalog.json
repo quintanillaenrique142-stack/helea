@@ -76,6 +76,38 @@
   ],
   "products": [
     {
+      "slug": "trinity-bracelet",
+      "name": "Trinity Bracelet",
+      "collection": "cedar-charm",
+      "type": "Bracelets",
+      "price": 30,
+      "material": "Gold-plated stainless steel"
+    },
+    {
+      "slug": "pearl-essence-bracelet",
+      "name": "Pearl Essence Bracelet",
+      "collection": "cedar-charm",
+      "type": "Bracelets",
+      "price": 30,
+      "material": "Gold-plated stainless steel"
+    },
+    {
+      "slug": "aurelia-bracelet",
+      "name": "Aurelia Bracelet",
+      "collection": "cedar-charm",
+      "type": "Bracelets",
+      "price": 30,
+      "material": "Gold-plated stainless steel"
+    },
+    {
+      "slug": "double-layer-bracelet",
+      "name": "Double Layer Bracelet",
+      "collection": "cedar-charm",
+      "type": "Bracelets",
+      "price": 30,
+      "material": "Gold-plated stainless steel"
+    },
+    {
       "slug": "lucky-clover-bracelet",
       "name": "Lucky Clover Bracelet",
       "collection": "cedar-charm",
@@ -116,12 +148,12 @@
       "material": "Stainless steel"
     },
     {
-      "slug": "pink-aura-necklace",
-      "name": "Pink Aura Necklace",
+      "slug": "pink-aura-bracelet",
+      "name": "Pink Aura Bracelet",
       "collection": "west-coast-aura",
-      "type": "Necklaces",
+      "type": "Bracelets",
       "price": 35,
-      "material": "Stainless steel"
+      "material": "Gold-plated stainless steel"
     },
     {
       "slug": "berry-dazzle-earrings",
@@ -132,12 +164,12 @@
       "material": "Gold-plated stainless steel"
     },
     {
-      "slug": "daisy-meadow-necklace",
-      "name": "Daisy Meadow Necklace",
+      "slug": "six-of-gold-bracelet",
+      "name": "Six of Gold Bracelet",
       "collection": "west-coast-aura",
-      "type": "Necklaces",
-      "price": 35,
-      "material": "Stainless steel"
+      "type": "Bracelets",
+      "price": 30,
+      "material": "Gold-plated stainless steel"
     },
     {
       "slug": "pearl-sparkle-earrings",
@@ -170,6 +202,24 @@
       "type": "Rings",
       "price": 30,
       "material": "Gold-plated stainless steel"
+    },
+    {
+      "slug": "pink-aura-necklace",
+      "name": "Pink Aura Necklace",
+      "collection": "west-coast-aura",
+      "type": "Necklaces",
+      "price": 35,
+      "material": "Stainless steel",
+      "hidden": true
+    },
+    {
+      "slug": "daisy-meadow-necklace",
+      "name": "Daisy Meadow Necklace",
+      "collection": "west-coast-aura",
+      "type": "Necklaces",
+      "price": 35,
+      "material": "Stainless steel",
+      "hidden": true
     },
     {
       "slug": "silver-gold-whale-necklace",
